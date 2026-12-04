@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,9 +9,9 @@
 </head>
 <body>
 
-    <div class="welcome-screen">
+    <!-- WELCOME SCREEN -->
+    <section class="welcome-screen" id="welcomeScreen">
         <div class="lyra-logo">LYRA</div>
-
         <p class="tagline">YOUR PERSONAL AI LANGUAGE TEACHER</p>
 
         <h1>Learn Languages.<br>
@@ -22,10 +23,33 @@
         </p>
 
         <button id="startButton">Start Learning</button>
-
         <p class="teacher-name">Meet LYRA – Your AI Teacher</p>
-    </div>
+    </section>
+
+    <!-- LEARNING DASHBOARD -->
+    <section id="dashboard" style="display:none;">
+
+        <h1>Welcome to <span>LYRA</span></h1>
+        <p>Your Personal Language Learning Dashboard</p>
+
+        <h2>Choose Your Language</h2>
+
+        <div class="language-list">
+            <button>Hindi</button>
+            <button>Kannada</button>
+            <button>Malayalam</button>
+            <button>Telugu</button>
+        </div>
+
+        <h2>Your Learning Progress</h2>
+
+        <p>Completed Lessons: 0</p>
+        <p>Words Learned: 0</p>
+        <p>Speaking Accuracy: 0%</p>
+
+    </section>
 
     <script src="script.js"></script>
+
 </body>
 </html>
