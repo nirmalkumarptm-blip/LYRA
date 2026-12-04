@@ -16,3 +16,14 @@ startButton.addEventListener("click", function () {
     });
 
 });
+
+
+function selectLanguage(language) {
+
+    if (language === "Hindi") {
+        alert("Welcome to Hindi Speaking Course with LYRA!");
+    } else {
+        alert(language + " course will be available soon!");
+    }
+
+}
