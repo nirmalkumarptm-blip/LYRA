@@ -157,7 +157,13 @@ function renderLyraFeedback(container, answer, reply) {
     answerHeading.textContent = "YOUR ANSWER";
 
     const answerText = document.createElement("p");
-    answerText.textContent = answer;
+    const answerMatch = reply.match(
+    /YOUR ANSWER\s*:?\s*([\s\S]*?)(?=CORRECTION|$)/i
+);
+
+answerText.textContent = answerMatch
+    ? answerMatch[1].trim()
+    : answer;
 
     answerCard.append(answerHeading, answerText);
     card.appendChild(answerCard);
