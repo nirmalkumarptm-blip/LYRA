@@ -28,3 +28,32 @@ function goBackDashboard() {
 function startSpeakingPractice() {
     alert("LYRA speaking practice is coming next!");
 }
+
+
+function speakHindi(text) {
+
+    if (!("speechSynthesis" in window)) {
+        alert("Voice is not supported in this browser.");
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const speech = new SpeechSynthesisUtterance(text);
+
+    speech.lang = "hi-IN";
+    speech.rate = 0.85;
+    speech.pitch = 1.1;
+
+    const voices = window.speechSynthesis.getVoices();
+
+    const hindiVoice = voices.find(voice =>
+        voice.lang.toLowerCase().startsWith("hi")
+    );
+
+    if (hindiVoice) {
+        speech.voice = hindiVoice;
+    }
+
+    window.speechSynthesis.speak(speech);
+}
