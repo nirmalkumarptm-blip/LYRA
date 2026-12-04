@@ -1,5 +1,10 @@
 const startButton = document.getElementById("startButton");
 
 startButton.addEventListener("click", function () {
-    alert("Welcome to LYRA! Your language learning journey begins now.");
+    const description = document.querySelector(".description");
+
+    description.textContent =
+        "Welcome! LYRA is ready to begin your language learning journey.";
+
+    startButton.textContent = "Welcome to LYRA";
 });
