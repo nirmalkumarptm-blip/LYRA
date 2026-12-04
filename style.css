@@ -185,3 +185,11 @@ button:hover {
         padding: 30px 15px;
     }
 }
+
+#answerResult {
+    text-align: left;
+    white-space: pre-wrap;
+    line-height: 1.8;
+    padding: 20px;
+    overflow-wrap: break-word;
+}
