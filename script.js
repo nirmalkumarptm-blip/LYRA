@@ -101,8 +101,8 @@ recognition.onresult = async function (event) {
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                    message: "My Hindi speaking answer is: " + answer +
-                    ". Correct my Hindi grammar. Explain in simple Tamil and Thanglish. Give the correct sentence and ask me to repeat it."
+                   message: "I am learning Hindi only for speaking. My spoken answer is: " + answer +
+". Analyse my answer carefully. First identify whether it is correct or incorrect. If correct, appreciate me. If incorrect, identify the exact mistake and provide the correct Hindi sentence in Hinglish (English letters only). Explain why it is wrong in simple Thanglish (Tamil written using English letters). Give the Tamil meaning in Thanglish. Never use Devanagari script. Keep these sections: YOUR ANSWER, CORRECTION, TAMIL MEANING, LYRA'S TIP. Finally, ask me to repeat the corrected sentence."
                 })
             }
         );
