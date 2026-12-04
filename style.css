@@ -1,0 +1,76 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffffff, #eee7ff);
+    color: #241443;
+    min-height: 100vh;
+}
+
+.welcome-screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.lyra-logo {
+    font-size: 55px;
+    font-weight: 800;
+    letter-spacing: 12px;
+    color: #7138c9;
+    text-shadow: 0 5px 25px #bda0f5;
+}
+
+.tagline {
+    margin-top: 12px;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #8063a8;
+}
+
+h1 {
+    font-size: clamp(35px, 6vw, 65px);
+    margin-top: 45px;
+    line-height: 1.2;
+}
+
+h1 span {
+    color: #8747df;
+}
+
+.description {
+    margin-top: 20px;
+    color: #746487;
+    font-size: 16px;
+}
+
+button {
+    margin-top: 35px;
+    padding: 16px 45px;
+    border: none;
+    border-radius: 35px;
+    background: linear-gradient(90deg, #7138c9, #a16cf0);
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 25px #b99ce7;
+}
+
+button:hover {
+    transform: translateY(-3px);
+}
+
+.teacher-name {
+    margin-top: 30px;
+    color: #8b72a9;
+    font-size: 13px;
+}
