@@ -77,8 +77,12 @@ function startSpeakingPractice() {
     recognition.interimResults = false;
 
     recognition.onstart = function () {
-        alert("LYRA is listening. Speak in Hindi!");
-    };
+
+    const result = document.getElementById("answerResult");
+
+    result.textContent = "LYRA is listening... Speak in Hindi!";
+
+};
 
    
 recognition.onresult = async function (event) {
