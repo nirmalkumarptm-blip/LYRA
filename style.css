@@ -239,3 +239,39 @@ body.dark-mode .feedback-card {
 body.dark-mode .feedback-card p {
     color: #ffffff;
 }
+
+/* LYRA 2D AVATAR */
+
+.lyra-avatar-wrap {
+    text-align: center;
+    margin: 25px auto;
+    padding: 20px;
+}
+
+.lyra-avatar {
+    width: 240px;
+    max-width: 80%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 15px rgba(124, 58, 237, 0.2));
+    animation: lyraFloat 3s ease-in-out infinite;
+}
+
+.lyra-avatar-wrap p {
+    color: #7c3aed;
+    font-size: 18px;
+    font-weight: 600;
+    margin-top: 12px;
+}
+
+@keyframes lyraFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
