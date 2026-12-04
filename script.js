@@ -80,11 +80,19 @@ function startSpeakingPractice() {
         alert("LYRA is listening. Speak in Hindi!");
     };
 
-    recognition.onresult = function (event) {
-        const answer = event.results[0][0].transcript;
+   recognition.onresult = function (event) {
 
-        alert("Your answer: " + answer);
-    };
+    const answer = event.results[0][0].transcript;
+
+    const result = document.getElementById("answerResult");
+
+    result.innerHTML = `
+        <h2>Your Answer</h2>
+        <p>${answer}</p>
+        <p>LYRA: Good! Your answer has been recorded.</p>
+    `;
+
+};
 
     recognition.onerror = function () {
         alert("Voice recognition failed. Please try again.");
