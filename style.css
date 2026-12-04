@@ -136,3 +136,52 @@ button:hover {
         gap: 12px;
     }
 }
+
+
+/* HINDI LESSON PAGE */
+
+#hindiLesson {
+    min-height: 100vh;
+    padding: 45px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #ffffff, #eee7ff);
+}
+
+#hindiLesson h1 {
+    color: #7138c9;
+}
+
+#hindiLesson > p {
+    color: #806d98;
+    margin: 15px 0 30px;
+}
+
+.lesson-card {
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 20px;
+    border: 1px solid #e2d3fa;
+    box-shadow: 0 8px 25px #dfd0f3;
+}
+
+.lesson-card h2 {
+    color: #7138c9;
+    margin-bottom: 12px;
+}
+
+.lesson-card p {
+    color: #6f607e;
+    margin: 8px 0;
+}
+
+#hindiLesson button {
+    margin: 12px;
+}
+
+@media (max-width: 500px) {
+    #hindiLesson {
+        padding: 30px 15px;
+    }
+}
