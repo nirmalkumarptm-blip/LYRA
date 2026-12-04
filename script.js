@@ -116,9 +116,7 @@ recognition.onresult = async function (event) {
 );
         }
 
-        result.textContent =
-            "Your Answer: " + answer +
-            "\n\nLYRA: " + data.reply;
+       renderLyraFeedback(result, answer, data.reply);
 
     } catch (error) {
         result.textContent =
@@ -131,4 +129,63 @@ recognition.onresult = async function (event) {
     };
 
     recognition.start();
+}
+
+
+function renderLyraFeedback(container, answer, reply) {
+
+    container.innerHTML = "";
+
+    const sections = [
+        "YOUR ANSWER",
+        "CORRECTION",
+        "TAMIL MEANING",
+        "LYRA'S TIP"
+    ];
+
+    const card = document.createElement("div");
+    card.className = "lyra-feedback";
+
+    const title = document.createElement("h2");
+    title.textContent = "LYRA – Your Hindi Teacher";
+    card.appendChild(title);
+
+    const answerCard = document.createElement("div");
+    answerCard.className = "feedback-card";
+
+    const answerHeading = document.createElement("h3");
+    answerHeading.textContent = "YOUR ANSWER";
+
+    const answerText = document.createElement("p");
+    answerText.textContent = answer;
+
+    answerCard.append(answerHeading, answerText);
+    card.appendChild(answerCard);
+
+    sections.slice(1).forEach(section => {
+
+        const regex = new RegExp(
+            section.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") +
+            "\\s*:?\\s*([\\s\\S]*?)(?=" +
+            sections.map(s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") +
+            "|$)",
+            "i"
+        );
+
+        const match = reply.match(regex);
+
+        const feedbackCard = document.createElement("div");
+        feedbackCard.className = "feedback-card";
+
+        const heading = document.createElement("h3");
+        heading.textContent = section;
+
+        const content = document.createElement("p");
+        content.textContent = match ? match[1].trim() : "Not provided";
+
+        feedbackCard.append(heading, content);
+        card.appendChild(feedbackCard);
+    });
+
+    container.appendChild(card);
 }
