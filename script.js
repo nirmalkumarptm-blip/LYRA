@@ -80,18 +80,43 @@ function startSpeakingPractice() {
         alert("LYRA is listening. Speak in Hindi!");
     };
 
-   recognition.onresult = function (event) {
+   
+recognition.onresult = async function (event) {
 
     const answer = event.results[0][0].transcript;
-
     const result = document.getElementById("answerResult");
 
-    result.innerHTML = `
-        <h2>Your Answer</h2>
-        <p>${answer}</p>
-        <p>LYRA: Good! Your answer has been recorded.</p>
-    `;
+    result.textContent = "LYRA is analysing your answer...";
 
+    try {
+        const response = await fetch(
+            "https://lyra-ai-teacher.nirmalkumarptm.workers.dev/",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    message: "My Hindi speaking answer is: " + answer +
+                    ". Correct my Hindi grammar. Explain in simple Tamil and Thanglish. Give the correct sentence and ask me to repeat it."
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "AI request failed");
+        }
+
+        result.textContent =
+            "Your Answer: " + answer +
+            "\n\nLYRA: " + data.reply;
+
+    } catch (error) {
+        result.textContent =
+            "LYRA connection error: " + error.message;
+    }
 };
 
     recognition.onerror = function () {
