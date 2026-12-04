@@ -57,3 +57,38 @@ function speakHindi(text) {
 
     window.speechSynthesis.speak(speech);
 }
+
+
+function startSpeakingPractice() {
+
+    const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+        alert("Speech recognition is not supported. Try Chrome.");
+        return;
+    }
+
+    const recognition = new SpeechRecognition();
+
+    recognition.lang = "hi-IN";
+    recognition.continuous = false;
+    recognition.interimResults = false;
+
+    recognition.onstart = function () {
+        alert("LYRA is listening. Speak in Hindi!");
+    };
+
+    recognition.onresult = function (event) {
+        const answer = event.results[0][0].transcript;
+
+        alert("Your answer: " + answer);
+    };
+
+    recognition.onerror = function () {
+        alert("Voice recognition failed. Please try again.");
+    };
+
+    recognition.start();
+}
