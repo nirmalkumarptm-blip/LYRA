@@ -110,7 +110,10 @@ recognition.onresult = async function (event) {
         const data = await response.json();
 
         if (!response.ok) {
-            throw new Error(data.error || "AI request failed");
+            throw new Error(
+    response.status + ": " +
+    (data.details || data.error || "Unknown error")
+);
         }
 
         result.textContent =
