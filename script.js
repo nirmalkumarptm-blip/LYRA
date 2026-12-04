@@ -1,10 +1,18 @@
+
 const startButton = document.getElementById("startButton");
 
+const welcomeScreen = document.getElementById("welcomeScreen");
+const dashboard = document.getElementById("dashboard");
+
 startButton.addEventListener("click", function () {
-    const description = document.querySelector(".description");
 
-    description.textContent =
-        "Welcome! LYRA is ready to begin your language learning journey.";
+    welcomeScreen.style.display = "none";
 
-    startButton.textContent = "Welcome to LYRA";
+    dashboard.style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
 });
