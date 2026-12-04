@@ -3,27 +3,28 @@ const startButton = document.getElementById("startButton");
 
 const welcomeScreen = document.getElementById("welcomeScreen");
 const dashboard = document.getElementById("dashboard");
+const hindiLesson = document.getElementById("hindiLesson");
 
 startButton.addEventListener("click", function () {
-
     welcomeScreen.style.display = "none";
-
     dashboard.style.display = "block";
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-
 });
 
-
 function selectLanguage(language) {
-
     if (language === "Hindi") {
-        alert("Welcome to Hindi Speaking Course with LYRA!");
+        dashboard.style.display = "none";
+        hindiLesson.style.display = "block";
     } else {
         alert(language + " course will be available soon!");
     }
+    window.scrollTo(0, 0);
+}
 
+function goBackDashboard() {
+    hindiLesson.style.display = "none";
+    dashboard.style.display = "block";
+}
+
+function startSpeakingPractice() {
+    alert("LYRA speaking practice is coming next!");
 }
