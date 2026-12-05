@@ -305,3 +305,23 @@ async function sendLyraMessage() {
 
     }
 }
+
+
+// SEND MESSAGE USING ENTER KEY
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const input = document.getElementById("lyraTextInput");
+
+    if (input) {
+        input.addEventListener("keydown", function (event) {
+
+            if (event.key === "Enter") {
+                event.preventDefault();
+                sendLyraMessage();
+            }
+
+        });
+    }
+
+});
