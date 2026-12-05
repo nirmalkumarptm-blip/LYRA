@@ -193,5 +193,49 @@ answerText.textContent = answerMatch
         card.appendChild(feedbackCard);
     });
 
+    
+    const voiceButton = document.createElement("button");
+    voiceButton.textContent = "Listen to LYRA";
+
+    voiceButton.onclick = function () {
+        speakLyra(
+            "Your answer is " + answer + ". " + reply
+        );
+    };
+
+    card.appendChild(voiceButton);
+
+
     container.appendChild(card);
+}
+
+
+// LYRA FEMALE VOICE FEEDBACK
+
+function speakLyra(text) {
+
+    if (!("speechSynthesis" in window)) {
+        alert("Voice support is not available in this browser.");
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const speech = new SpeechSynthesisUtterance(text);
+
+    const voices = window.speechSynthesis.getVoices();
+
+    const femaleVoice = voices.find(voice =>
+        /female|zira|samantha|aria|heera|google.*english.*india/i.test(voice.name)
+    );
+
+    if (femaleVoice) {
+        speech.voice = femaleVoice;
+    }
+
+    speech.lang = "en-IN";
+    speech.rate = 0.9;
+    speech.pitch = 1.15;
+
+    window.speechSynthesis.speak(speech);
 }
