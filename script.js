@@ -241,3 +241,67 @@ function speakLyra(text) {
 
     window.speechSynthesis.speak(speech);
 }
+
+
+// LYRA TEXT CHAT CONNECTION
+
+async function sendLyraMessage() {
+
+    const input = document.getElementById("lyraTextInput");
+    const chat = document.getElementById("lyraChatMessages");
+
+    const message = input.value.trim();
+
+    if (!message) return;
+
+    // Display user message
+    const userMessage = document.createElement("div");
+    userMessage.className = "user-message";
+    userMessage.textContent = message;
+
+    chat.appendChild(userMessage);
+
+    input.value = "";
+
+    // Show loading message
+    const loading = document.createElement("div");
+    loading.className = "lyra-message";
+    loading.textContent = "LYRA is thinking...";
+
+    chat.appendChild(loading);
+    chat.scrollTop = chat.scrollHeight;
+
+    try {
+
+        const response = await fetch(
+            "https://lyra-ai-teacher.nirmalkumarptm.workers.dev/",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    message: message
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.details || data.error || "Connection failed"
+            );
+        }
+
+        loading.textContent = data.reply;
+
+        chat.scrollTop = chat.scrollHeight;
+
+    } catch (error) {
+
+        loading.textContent =
+            "LYRA connection error: " + error.message;
+
+    }
+}
