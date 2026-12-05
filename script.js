@@ -288,6 +288,21 @@ function loadLyraMemory() {
     chat.scrollTop = chat.scrollHeight;
 }
 
+
+function formatAIMessage(text) {
+    return String(text || "")
+        .replace(/\r/g, "")
+        .replace(/[ \t]+/g, " ")
+        .replace(
+            /\s*(LYRA'S RESPONSE|EXPLANATION|HINDI EXAMPLE|TAMIL MEANING|PRACTICE)\s*:?\s*/gi,
+            "\n\n$1\n"
+        )
+        .replace(/([.!?])\s+(?=\S)/g, "$1\n")
+        .replace(/\n{3,}/g, "\n\n")
+        .trim();
+}
+
+
 // Send message to LYRA
 async function sendLyraMessage() {
     const input = document.getElementById("lyraTextInput");
@@ -338,7 +353,8 @@ async function sendLyraMessage() {
             );
         }
 
-        loading.textContent = "LYRA: " + data.reply;
+        loading.textContent = "LYRA:\n" + formatAIMessage(data.reply);
+loading.style.whiteSpace = "pre-line";
 
         history.push({
             role: "model",
@@ -346,6 +362,7 @@ async function sendLyraMessage() {
         });
 
         saveLyraMemory(history);
+        speakLyra(data.reply);
         chat.scrollTop = chat.scrollHeight;
 
     } catch (error) {
