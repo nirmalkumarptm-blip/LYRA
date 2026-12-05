@@ -275,3 +275,98 @@ body.dark-mode .feedback-card p {
         transform: translateY(-10px);
     }
 }
+
+
+/* LYRA TEXT CHAT */
+
+.lyra-chat {
+    background: #ffffff;
+    border: 1px solid #e9d5ff;
+    border-radius: 16px;
+    padding: 20px;
+    margin: 25px auto;
+    max-width: 700px;
+    box-shadow: 0 5px 20px rgba(124, 58, 237, 0.08);
+}
+
+.lyra-chat h2 {
+    color: #7c3aed;
+    margin-bottom: 15px;
+}
+
+#lyraChatMessages {
+    min-height: 120px;
+    max-height: 350px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+    background: #f8f7ff;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.lyra-message,
+.user-message {
+    padding: 12px 15px;
+    border-radius: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.lyra-message {
+    background: #ede9fe;
+    color: #35205e;
+    align-self: flex-start;
+}
+
+.user-message {
+    background: #7c3aed;
+    color: #ffffff;
+    align-self: flex-end;
+}
+
+.lyra-chat-input {
+    display: flex;
+    gap: 10px;
+}
+
+#lyraTextInput {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid #c4b5fd;
+    border-radius: 10px;
+    outline: none;
+    font-size: 15px;
+}
+
+.lyra-chat-input button {
+    background: #7c3aed;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+body.dark-mode .lyra-chat {
+    background: #1e1b35;
+    border-color: #4c3b75;
+}
+
+body.dark-mode #lyraChatMessages {
+    background: #171329;
+}
+
+body.dark-mode .lyra-message {
+    background: #35265b;
+    color: white;
+}
+
+body.dark-mode #lyraTextInput {
+    background: #171329;
+    color: white;
+    border-color: #6d55a5;
+}
