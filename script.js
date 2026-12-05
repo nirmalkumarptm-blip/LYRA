@@ -118,6 +118,8 @@ recognition.onresult = async function (event) {
 
        renderLyraFeedback(result, answer, data.reply);
 
+        speakLyra(data.reply);
+
     } catch (error) {
         result.textContent =
             "LYRA connection error: " + error.message;
