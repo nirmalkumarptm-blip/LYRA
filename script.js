@@ -243,36 +243,79 @@ function speakLyra(text) {
 }
 
 
-// LYRA TEXT CHAT CONNECTION
 
+// LYRA CHAT MEMORY
+const LYRA_MEMORY_KEY = "lyra_chat_memory";
+
+function getLyraMemory() {
+    try {
+        return JSON.parse(localStorage.getItem(LYRA_MEMORY_KEY)) || [];
+    } catch {
+        return [];
+    }
+}
+
+function saveLyraMemory(history) {
+    // Keep the latest 50 messages
+    localStorage.setItem(
+        LYRA_MEMORY_KEY,
+        JSON.stringify(history.slice(-50))
+    );
+}
+
+// Restore previous chat messages
+function loadLyraMemory() {
+    const chat = document.getElementById("lyraChatMessages");
+    if (!chat) return;
+
+    const history = getLyraMemory();
+    chat.innerHTML = "";
+
+    if (history.length === 0) {
+        chat.textContent = "LYRA: Vanakkam! Enna Hindi learn panna help venum?";
+        return;
+    }
+
+    history.forEach(item => {
+        const message = document.createElement("div");
+        message.className =
+            item.role === "user" ? "user-message" : "lyra-message";
+        message.textContent =
+            (item.role === "user" ? "You: " : "LYRA: ") + item.text;
+        chat.appendChild(message);
+    });
+
+    chat.scrollTop = chat.scrollHeight;
+}
+
+// Send message to LYRA
 async function sendLyraMessage() {
-
     const input = document.getElementById("lyraTextInput");
     const chat = document.getElementById("lyraChatMessages");
-
     const message = input.value.trim();
 
     if (!message) return;
 
-    // Display user message
+    const history = getLyraMemory();
+
     const userMessage = document.createElement("div");
     userMessage.className = "user-message";
-    userMessage.textContent = message;
-
+    userMessage.textContent = "You: " + message;
     chat.appendChild(userMessage);
+
+    history.push({ role: "user", text: message });
+    saveLyraMemory(history);
 
     input.value = "";
 
-    // Show loading message
     const loading = document.createElement("div");
     loading.className = "lyra-message";
     loading.textContent = "LYRA is thinking...";
-
     chat.appendChild(loading);
+
     chat.scrollTop = chat.scrollHeight;
 
     try {
-
         const response = await fetch(
             "https://lyra-ai-teacher.nirmalkumarptm.workers.dev/",
             {
@@ -281,7 +324,8 @@ async function sendLyraMessage() {
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                    message: message
+                    message: message,
+                    history: history.slice(-20)
                 })
             }
         );
@@ -294,23 +338,29 @@ async function sendLyraMessage() {
             );
         }
 
-        loading.textContent = data.reply;
+        loading.textContent = "LYRA: " + data.reply;
 
+        history.push({
+            role: "model",
+            text: data.reply
+        });
+
+        saveLyraMemory(history);
         chat.scrollTop = chat.scrollHeight;
 
     } catch (error) {
-
         loading.textContent =
             "LYRA connection error: " + error.message;
-
     }
 }
+
 
 
 // SEND MESSAGE USING ENTER KEY
 
 document.addEventListener("DOMContentLoaded", function () {
-
+    
+    loadLyraMemory();
     const input = document.getElementById("lyraTextInput");
 
     if (input) {
